@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-screen bg-white font-sans text-neutral-800 antialiased;
+  }
+
+  /* RTL/LTR readiness: layout flips with the html[dir] attribute. */
+  html[dir='rtl'] body {
+    @apply text-right;
+  }
+}
