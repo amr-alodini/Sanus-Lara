@@ -11,6 +11,9 @@ real spec.
   features, domain models, business rules, or service contracts). Phase 1 covers only stack
   scaffolding that is valid regardless of the spec's content. The placeholder folder structure is
   deliberately minimal and will be adjusted once the real spec defines the actual feature areas.
+  - *2026-12-23 update:* the Prompt 0 analysis was requested again and `BUILD_SPEC.md` was
+    re-read in full — still no spec content. Prompt 0 remains **blocked**; no application code
+    beyond the Phase 1 scaffold has been written.
 
 ## Tooling / framework assumptions
 
