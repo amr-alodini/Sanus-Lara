@@ -7,8 +7,8 @@ and must not be treated as business requirements. Each one should be confirmed o
 
 - **A-01 — RESOLVED.** The Sanus Lara specification was provided in full on 2026-12-23 (multi-clinic
   appointment booking platform, frontend-only, mock services). Phase 1 scaffolding was built before
-  the spec arrived and is compatible with it; minor adjustments are noted in the plan (e.g.
-  `vercel.json` still missing, `typecheck` script to align with `tsc --noEmit`).
+  the spec arrived and is compatible with it. The SPA fallback and frontend environment example are
+  included; the typecheck script uses the project's TypeScript build configuration (`tsc -b`).
 
 ## Spec open questions (transcribed from BUILD_SPEC §8 — keep configurable, do not hardcode)
 
@@ -59,7 +59,7 @@ and must not be treated as business requirements. Each one should be confirmed o
 - **A-28 — React 18 + Vite 6 + Tailwind 3.** Stable majors chosen over newest (React 19 / Tailwind 4). Config-level swap if desired.
 - **A-29 — Path alias `@/*` → `src/*`** since the spec does not set an import convention.
 - **A-30 — Persistence is in-memory within mock adapters** (module-level stores), reset on reload. Frontend-only; no database is used even though one is available on the platform, per the user's explicit restriction.
-- **A-31 — Spec sections are directives, not user prose.** The trailing Arabic sentence asking to send the prompt to Replit and store code on GitHub is treated as context, not a requirement for this environment: no Replit handoff, no GitHub repository, and no Version History guarantees are implied.
+- **A-31 — Spec sections are directives, not user prose.** The trailing Arabic sentence asking to send the prompt to Replit and store code on GitHub is treated as context, not a requirement for this environment: no Replit handoff or Version History guarantees are implied. This project is connected to the `amr-alodini/Sanus-Lara` GitHub repository.
 - **A-32 — Language default.** Arabic-first messaging per spec ("human-readable Arabic messages") with English layout support; default direction at startup assumed LTR with an Arabic toggle, pending A-27.
 - **A-33 — Mock OTP display.** Since no SMS is sent, the OTP code is assumed to be displayed in the UI (and/or logged in console) during the flow; exact expiry (A-02) defaults to 5 minutes / 3 attempts, configurable in mock config.
 - **A-34 — Reschedule approval visibility.** Patients see approval/rejection outcomes because mock scenarios can be toggled to force each result; real approval is a clinic-side action on the employee dashboard.
