@@ -1,12 +1,4 @@
-export interface AppRoute {
-  path: string;
-  label: string;
-}
+import { navigationRoutes } from '@/config/routes';
 
-/**
- * Placeholder navigation entries for the shell only.
- * Real routes will be defined per page once the spec's pages are approved.
- */
-export const routes: AppRoute[] = [
-  { path: '/', label: 'Home' },
-];
+export type AppRoute = (typeof navigationRoutes)[number];
+export const routes: readonly AppRoute[] = navigationRoutes;
