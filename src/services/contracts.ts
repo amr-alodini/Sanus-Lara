@@ -1,0 +1,19 @@
+import type { Appointment, Clinic, Doctor, MedicalRecord, MedicalRecordFile, Payment, Review } from '@/domain/models';
+import type { AppointmentListRequest, AppointmentResponse, AvailableSlotsResponse, AuthSession, BookingConfirmationResponse, CancelAppointmentRequest, ClinicListRequest, ClinicListResponse, CreateBookingRequest, CreateMedicalRecordRequest, CreateReviewRequest, DoctorListRequest, DoctorListResponse, GetSlotsRequest, ListQuery, LoginRequest, MedicalRecordListRequest, MedicalRecordListResponse, PageResponse, PatientProfileResponse, PaymentListRequest, PaymentListResponse, RecordCashPaymentRequest, RescheduleRequest, RescheduleResponse, SpecialtyListResponse, UploadMedicalFileRequest, VerifyOtpRequest, VerifyPhoneRequest, VerifyPhoneResponse } from '@/domain/dtos';
+
+export interface AuthService { login(request: LoginRequest): Promise<AuthSession>; logout(): Promise<void>; getCurrentSession(): Promise<AuthSession | null> }
+export interface ClinicService { getClinics(params?: ClinicListRequest): Promise<ClinicListResponse>; getClinicById(id: string): Promise<Clinic>; searchClinics(params: ClinicListRequest): Promise<ClinicListResponse>; getSpecialties(): Promise<SpecialtyListResponse> }
+export interface DoctorService { getDoctors(params?: DoctorListRequest): Promise<DoctorListResponse>; getDoctorById(id: string): Promise<Doctor>; getDoctorsByClinic(clinicId: string): Promise<DoctorListResponse>; getDoctorsBySpecialty(specialtyId: string): Promise<DoctorListResponse>; getAvailableSlots(params: GetSlotsRequest): Promise<AvailableSlotsResponse> }
+export interface AppointmentService {
+  getAvailableSlots(params: GetSlotsRequest): Promise<AvailableSlotsResponse>; createBooking(request: CreateBookingRequest): Promise<BookingConfirmationResponse>;
+  getAppointmentById(id: string): Promise<AppointmentResponse>; getPatientAppointments(params: AppointmentListRequest): Promise<PageResponse<Appointment>>;
+  getClinicAppointments(params: AppointmentListRequest): Promise<PageResponse<Appointment>>; getDoctorAppointments(params: AppointmentListRequest): Promise<PageResponse<Appointment>>;
+  confirmAppointment(id: string): Promise<AppointmentResponse>; cancelAppointment(id: string, request: CancelAppointmentRequest): Promise<AppointmentResponse>;
+  updateStatus(id: string, status: Appointment['status']): Promise<AppointmentResponse>;
+  requestReschedule(id: string, request: RescheduleRequest): Promise<RescheduleResponse>; approveReschedule(id: string): Promise<AppointmentResponse>; rejectReschedule(id: string): Promise<AppointmentResponse>;
+}
+export interface PatientService { verifyPhone(request: VerifyPhoneRequest): Promise<VerifyPhoneResponse>; verifyOtp(request: VerifyOtpRequest): Promise<PatientProfileResponse>; getPatientProfile(id: string): Promise<PatientProfileResponse>; getPatientMedicalRecords(id: string): Promise<MedicalRecordListResponse> }
+export interface PaymentService { getPayments(params?: PaymentListRequest): Promise<PaymentListResponse>; recordCashPayment(request: RecordCashPaymentRequest): Promise<Payment> }
+export interface MedicalRecordService { getMedicalRecords(params?: MedicalRecordListRequest): Promise<MedicalRecordListResponse>; createMedicalRecord(request: CreateMedicalRecordRequest): Promise<MedicalRecord>; uploadMedicalFile(request: UploadMedicalFileRequest): Promise<MedicalRecordFile> }
+export interface ReviewService { createReview(request: CreateReviewRequest): Promise<Review>; getDoctorReviews(doctorId: string, params?: ListQuery): Promise<import('@/domain/dtos').PageResponse<Review>> }
+export interface ServiceBundle { auth: AuthService; clinics: ClinicService; doctors: DoctorService; appointments: AppointmentService; patients: PatientService; payments: PaymentService; medicalRecords: MedicalRecordService; reviews: ReviewService }
